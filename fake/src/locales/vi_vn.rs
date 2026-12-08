@@ -2,9 +2,9 @@ use crate::{faker::impls::address::CityNameGenFn, locales::Data};
 
 #[allow(non_camel_case_types)]
 #[derive(Copy, Clone)]
-pub struct VI;
+pub struct VI_VN;
 
-impl Data for VI {
+impl Data for VI_VN {
     const LOREM_WORD: &'static [&'static str] = &[
         "đã", "đang", "ừ", "ờ", "á", "không", "biết", "gì", "hết", "đâu", "nha", "thế", "thì",
         "là", "đánh", "đá", "đập", "phá", "viết", "vẽ", "tô", "thuê", "mướn", "mượn", "mua", "một",
@@ -2518,7 +2518,7 @@ impl Data for VI {
         &["Ông", "Bà", "Anh", "Chị", "Cô", "Chú", "Bác sĩ", "Tiến sĩ"];
 
     // Vietnamese names don't take an English-style suffix (Jr./Sr./PhD) —
-    // override so a bare `Suffix(VI)` call doesn't fall back to those.
+    // override so a bare `Suffix(VI_VN)` call doesn't fall back to those.
     const NAME_SUFFIX: &'static [&'static str] = &[""];
 
     const NAME_TPL: &'static str = "{LastName} {FirstName}";
@@ -3714,4 +3714,4 @@ impl Data for VI {
     ];
 }
 
-impl CityNameGenFn for VI {}
+impl CityNameGenFn for VI_VN {}

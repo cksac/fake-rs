@@ -19,7 +19,7 @@ pub enum AVAILABLE_LOCALES {
     TR_TR,
     FA_IR,
     BN_BD,
-    VI,
+    VI_VN,
 }
 
 macro_rules! fake_gen_on_return_type {
@@ -95,8 +95,8 @@ macro_rules! some_rules {
                 let s = faker::$module::bn_bd::$fake($($arg)?);
                 Box::new(move |rng: &mut R| fake_gen_on_return_type!(s,rng$(,$return_type)?))
             }
-            AVAILABLE_LOCALES::VI => {
-                let s = faker::$module::vi::$fake($($arg)?);
+            AVAILABLE_LOCALES::VI_VN => {
+                let s = faker::$module::vi_vn::$fake($($arg)?);
                 Box::new(move |rng: &mut R| fake_gen_on_return_type!(s,rng$(,$return_type)?))
             }
         }

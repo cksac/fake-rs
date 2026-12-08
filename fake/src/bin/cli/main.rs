@@ -6,7 +6,7 @@ mod fake_gen;
 
 const AVAILABLE_LOCALES: [&str; 16] = [
     "en", "fr_fr", "zh_tw", "zh_cn", "ja_jp", "ar_sa", "pt_br", "pt_pt", "de_de", "it_it", "cy_gb",
-    "nl_nl", "tr_tr", "fa_ir", "bn_bd", "vi",
+    "nl_nl", "tr_tr", "fa_ir", "bn_bd", "vi_vn",
 ];
 
 pub use fake_gen::{all_fakegen_commands, AVAILABLE_LOCALES};
@@ -48,7 +48,7 @@ impl TryFrom<&str> for AVAILABLE_LOCALES {
             "tr_tr" => AVAILABLE_LOCALES::TR_TR,
             "fa_ir" => AVAILABLE_LOCALES::FA_IR,
             "bn_bd" => AVAILABLE_LOCALES::BN_BD,
-            "vi" => AVAILABLE_LOCALES::VI,
+            "vi_vn" => AVAILABLE_LOCALES::VI_VN,
             _=> return Err(format!("{} is either an invalid locale or not yet supported.\n The supported locales are: {:?}",str_val,AVAILABLE_LOCALES))
         };
         Ok(variant)

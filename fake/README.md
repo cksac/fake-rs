@@ -21,7 +21,7 @@ A Rust library and command line tool for generating fake data in different langu
 | Dutch                 | nl_nl |
 | Turkish               | tr_tr |
 | Persian (iran)        | fa_ir |
-| Vietnamese            | vi    |
+| Vietnamese            | vi_vn |
 
 
 ## Installation
