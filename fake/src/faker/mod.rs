@@ -92,6 +92,7 @@ macro_rules! def_fakers {
         def_fakers!(@m tr_tr=>TR_TR {$($name$(< $($lts),* >)?($($arg:$typ),*);)+});
         def_fakers!(@m fa_ir=>FA_IR {$($name$(< $($lts),* >)?($($arg:$typ),*);)+});
         def_fakers!(@m bn_bd=>BN_BD {$($name$(< $($lts),* >)?($($arg:$typ),*);)+});
+        def_fakers!(@m vi_vn=>VI_VN {$($name$(< $($lts),* >)?($($arg:$typ),*);)+});
 
     };
 }

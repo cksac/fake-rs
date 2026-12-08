@@ -23,6 +23,7 @@ Currently supports:
 | Cymraeg (Welsh)       | cy_gb |
 | Dutch                 | nl_nl |
 | Persian (iran)        | fa_ir |
+| Vietnamese            | vi_vn |
 
 ## Installation
 
