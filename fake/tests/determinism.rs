@@ -51,6 +51,7 @@ macro_rules! for_all_locales {
         $macro_name!($($args)* FA_IR);
         $macro_name!($($args)* BN_BD);
         $macro_name!($($args)* VI);
+        $macro_name!($($args)* EN_PK);
     };
 }
 

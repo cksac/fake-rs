@@ -309,3 +309,6 @@ pub use self::bn_bd::BN_BD;
 
 mod vi;
 pub use self::vi::VI;
+
+mod en_pk;
+pub use self::en_pk::EN_PK;
