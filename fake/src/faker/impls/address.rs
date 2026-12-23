@@ -289,6 +289,42 @@ mod tests {
     const SAMPLES: usize = 10_000;
 
     #[test]
+    fn time_zones_use_current_names() {
+        use crate::locales::*;
+
+        // Old names that tzdb only keeps as backward links to the renamed zone.
+        const RENAMED: &[&str] = &[
+            "America/Godthab",
+            "Asia/Rangoon",
+            "Asia/Saigon",
+            "Europe/Kiev",
+        ];
+
+        fn check<L: Data>() {
+            for zone in L::ADDRESS_TIME_ZONE {
+                assert!(!RENAMED.contains(zone), "{zone}");
+            }
+        }
+
+        check::<EN>();
+        check::<FR_FR>();
+        check::<ZH_TW>();
+        check::<ZH_CN>();
+        check::<JA_JP>();
+        check::<AR_SA>();
+        check::<PT_BR>();
+        check::<PT_PT>();
+        check::<DE_DE>();
+        check::<IT_IT>();
+        check::<CY_GB>();
+        check::<NL_NL>();
+        check::<TR_TR>();
+        check::<FA_IR>();
+        check::<BN_BD>();
+        check::<VI>();
+    }
+
+    #[test]
     fn latitude_f64_is_within_range() {
         let rng = &mut StdRng::seed_from_u64(42);
         for _ in 0..SAMPLES {
