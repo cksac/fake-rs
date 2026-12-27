@@ -2803,7 +2803,7 @@ impl Data for VI {
 
     const ADDRESS_SECONDARY_ADDR_TYPE: &'static [&'static str] = &["Phòng", "Căn hộ", "Tầng", "Lô"];
 
-    const ADDRESS_TIME_ZONE: &'static [&'static str] = &["Asia/Ho_Chi_Minh", "Asia/Saigon"];
+    const ADDRESS_TIME_ZONE: &'static [&'static str] = &["Asia/Ho_Chi_Minh"];
 
     const ADDRESS_STATE: &'static [&'static str] = &[
         "An Giang",
