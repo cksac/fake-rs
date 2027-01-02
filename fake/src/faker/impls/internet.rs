@@ -41,7 +41,15 @@ impl<L: Data + Copy> Dummy<FreeEmail<L>> for String {
     fn dummy_with_rng<R: RngExt + ?Sized>(c: &FreeEmail<L>, rng: &mut R) -> Self {
         let username: String = Username(c.0).fake_with_rng(rng);
         let provider: String = FreeEmailProvider(c.0).fake_with_rng(rng);
-        format!("{}@{}", username.ascii_chars(), provider)
+        // The ASCII form of a name can contain spaces ("文辉" becomes "Wen Hui")
+        // or even an '@', which are not allowed in an email address.
+        let username: String = username
+            .to_ascii_lossy()
+            .chars()
+            .filter(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '.' | '_' | '-' | '\''))
+            .map(|ch| ch.to_ascii_lowercase())
+            .collect();
+        format!("{username}@{provider}")
     }
 }
 

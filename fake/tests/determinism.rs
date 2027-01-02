@@ -112,6 +112,36 @@ macro_rules! gen_l10d_string_ascii_test {
     };
 }
 
+/// Generate tests that the part of a free email before the '@' is valid
+macro_rules! gen_l10d_free_email_test {
+    ($locale:ident) => {
+        paste::paste! {
+            proptest::proptest! {
+                #[test]
+                fn [<fake_free_email_valid_ $locale:lower>](seed: [u8; 32]) {
+                    let mut rng = rand::rngs::ChaCha20Rng::from_seed(seed);
+
+                    for _ in 0..16 {
+                        let email: String =
+                            FreeEmail($locale).fake_with_rng(&mut rng);
+                        let parts: Vec<&str> = email.split('@').collect();
+
+                        proptest::prop_assert_eq!(parts.len(), 2, "{}", email);
+                        proptest::prop_assert!(
+                            parts[0].split('.').all(|part| !part.is_empty()
+                                && part.chars().all(|ch| ch.is_ascii_lowercase()
+                                    || ch.is_ascii_digit()
+                                    || matches!(ch, '_' | '-' | '\''))),
+                            "{}",
+                            email
+                        );
+                    }
+                }
+            }
+        }
+    };
+}
+
 // ============================================================================
 // Basic type tests (locale-independent)
 // ============================================================================
@@ -284,6 +314,8 @@ mod internet {
     for_all_locales!(gen_l10d_string_test!(DomainSuffix,));
     for_all_locales!(gen_l10d_string_test!(FreeEmailProvider,));
     for_all_locales!(gen_l10d_string_test!(FreeEmail,));
+    for_all_locales!(gen_l10d_free_email_test!());
+    gen_l10d_free_email_test!(AR_SA);
     for_all_locales!(gen_l10d_test!(IP, std::net::IpAddr,));
     for_all_locales!(gen_l10d_string_test!(IPv4,));
     for_all_locales!(gen_l10d_string_test!(IPv6,));
